@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RemoteAI</title>
+  <style>
+    :root{color-scheme:dark;font:16px system-ui,sans-serif;background:#0b1020;color:#e6e9f5}
+    body{max-width:760px;margin:8vh auto;padding:24px}
+    main{background:#121a30;border:1px solid #27345a;border-radius:18px;padding:24px}
+    h1{margin-top:0}label{display:block;margin:16px 0 6px}
+    input{box-sizing:border-box;width:100%;padding:12px;border-radius:9px;border:1px solid #384568;background:#0b1020;color:inherit}
+    button{padding:11px 16px;margin:12px 8px 0 0;border:0;border-radius:9px;background:#4266e8;color:white;font:inherit}
+    button:disabled{opacity:.5}#status{min-height:1.5em;color:#b9c5ef}.modes{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
+    .note{color:#aeb8d5;font-size:.92em;line-height:1.5}
+  </style>
+</head>
+<body><main>
+  <h1>RemoteAI</h1>
+  <p>התחברות לאפליקציה שרצה במחשב שלך.</p>
+  <label for="device">שם מכשיר</label><input id="device" autocomplete="username" placeholder="למשל My MacBook">
+  <label for="password">סיסמה</label><input id="password" type="password" autocomplete="current-password">
+  <button id="connect">התחברות</button>
+  <p id="status" role="status">האתר מוכן. עדיין צריך להגדיר שרת תיווך כדי להתחבר מחוץ לבית.</p>
+  <section class="modes" aria-label="מצב שימוש">
+    <label><input type="radio" name="mode" value="chat" checked> צ׳אט בלבד</label>
+    <label><input type="radio" name="mode" value="control"> שליטה במחשב</label>
+  </section>
+  <p class="note">האתר הזה הוא ממשק התחלתי. בחירת מצב עדיין לא מפעילה חיבור או שליטה; שרת Python וחיבור תיווך מאובטח יידרשו לכך.</p>
+</main>
+<script>
+  document.querySelector('#connect').addEventListener('click',()=>{
+    document.querySelector('#status').textContent='עדיין אין שרת מחובר. לאחר שנגדיר שרת תיווך, נוסיף כאן התחברות אמיתית.';
+  });
+</script></body></html>
